@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Assistido — Romenig Cintra</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --white:        #FFFFFF;
+  --bg:           #F7F5F2;
+  --border:       #E2DDD8;
+  --text:         #1A1A1A;
+  --text-md:      #3D3D3D;
+  --text-muted:   #707070;
+  --accent:       #2D7D5A;
+  --accent-light: #E8F5EF;
+  --terracotta:   #C4634A;
+  --card-1:       #2D7D5A;
+  --card-2:       #C4634A;
+  --card-3:       #1B3A6B;
+  --card-4:       #8B6914;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-serif:   'DM Serif Display', Georgia, serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --sidebar-w:    220px;
+}
+
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); display: flex; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; left: 0; top: 0; width: var(--sidebar-w); height: 100vh;
+  background: var(--white); border-right: 1px solid var(--border);
+  padding: 36px 22px; display: flex; flex-direction: column; z-index: 100; overflow-y: auto;
+}
+.sb-name  { font-weight: 800; font-size: 0.9rem; }
+.sb-role  { font-family: var(--font-mono); font-size: 0.54rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .14em; margin-top: 4px; line-height: 1.6; }
+.sb-hr    { height: 1px; background: var(--border); margin: 20px 0; }
+.sb-cat   { font-family: var(--font-mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .18em; color: var(--text-muted); margin: 14px 0 5px; }
+.nav-link { display: block; font-size: .75rem; color: var(--text-muted); text-decoration: none;
+            padding: 5px 10px; border-left: 2px solid transparent; border-radius: 0 4px 4px 0; transition: all .15s; }
+.nav-link:hover  { color: var(--text); background: var(--bg); }
+.nav-link.active { color: var(--accent); border-left-color: var(--accent); font-weight: 700; background: var(--accent-light); }
+.sb-foot  { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+            font-family: var(--font-mono); font-size: .52rem; color: var(--text-muted); line-height: 1.8; }
+
+/* ── LAYOUT ── */
+main { margin-left: var(--sidebar-w); flex: 1; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; border-bottom: 1px solid var(--border); }
+.page   { padding: 52px 48px 52px 60px; background: var(--white); position: relative; overflow: hidden; }
+.page + .page { border-left: 1px solid var(--border); padding-left: 48px; }
+.page.bg-alt   { background: var(--bg); }
+.page.bg-terra { background: var(--terracotta); color: #fff; }
+.page.bg-dark  { background: #1A1A1A; color: #fff; }
+
+/* ── V-LABEL ── */
+.v-label {
+  position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+  font-family: var(--font-mono); font-size: .54rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--accent); border-left: 2px solid var(--accent); padding: 10px 0 10px 7px; white-space: nowrap;
+}
+.v-label.muted { color: var(--text-muted); border-left-color: var(--border); }
+.v-label.light { color: rgba(255,255,255,.65); border-left-color: rgba(255,255,255,.4); }
+.v-label.dark-lt { color: rgba(255,255,255,.55); border-left-color: rgba(255,255,255,.25); }
+
+/* ── TYPOGRAPHY ── */
+.body-text { font-size: .77rem; line-height: 1.85; color: var(--text-md); text-align: justify; margin-top: 14px; }
+.body-text + .body-text { margin-top: 10px; }
+.s-label { font-family: var(--font-mono); font-size: .58rem; text-transform: uppercase; letter-spacing: .14em; color: var(--text-muted); padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.s-hr    { height: 1px; background: var(--border); margin: 18px 0; }
+.mtags   { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.mtag    { font-family: var(--font-mono); font-size: .53rem; text-transform: uppercase; letter-spacing: .08em; padding: 3px 10px; border: 1px solid var(--accent); color: var(--accent); border-radius: 100px; }
+.mtag.muted { border-color: var(--border); color: var(--text-muted); }
+
+/* ── COVER ── */
+.cover-left {
+  background: #1A1A1A; color: #fff;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 52px 48px 52px 60px;
+  position: relative;
+}
+.cover-eyebrow { font-family: var(--font-mono); font-size: .56rem; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 28px; }
+.cover-title   { font-size: clamp(3rem,5vw,4.2rem); font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.cover-title span { color: var(--accent); }
+.cover-sub     { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.7; max-width: 340px; margin-top: 18px; }
+.cover-num     { font-family: var(--font-mono); font-size: .54rem; color: rgba(255,255,255,.25); letter-spacing: .1em; margin-top: 48px; }
+.cover-bar     { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent); }
+
+/* ── PROJECT INTRO (right of cover) ── */
+.eyebrow   { font-family: var(--font-mono); font-size: .56rem; text-transform: uppercase; letter-spacing: .16em; color: var(--text-muted); margin-bottom: 16px; }
+.proj-name { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.05; margin-bottom: 6px; }
+.proj-name b { color: var(--accent); }
+.proj-tag  { font-family: var(--font-mono); font-size: .6rem; text-transform: uppercase; letter-spacing: .14em; color: var(--text-muted); margin-bottom: 22px; }
+.meta-block { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.meta-row  { font-size: .74rem; color: var(--text-md); line-height: 1.5; }
+.meta-row strong { color: var(--text); font-weight: 600; display: inline-block; min-width: 100px; }
+.inst      { font-family: var(--font-mono); font-size: .53rem; text-transform: uppercase; letter-spacing: .18em; color: var(--text-muted); margin-top: 28px; }
+.inst-bar  { display: block; width: 26px; height: 2px; background: var(--accent); margin-top: 5px; }
+
+/* ── QUOTES ── */
+.q-intro  { font-size: .68rem; color: var(--text-muted); margin-bottom: 32px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .1em; }
+.quote-block + .quote-block { border-top: 1px solid var(--border); padding-top: 32px; margin-top: 12px; }
+.q-num    { font-size: 2.6rem; font-weight: 800; color: var(--accent); line-height: 1; display: block; margin-bottom: 8px; }
+.q-text   { font-family: var(--font-serif); font-size: clamp(1.2rem, 1.8vw, 1.7rem); line-height: 1.3; }
+.q-cite   { font-size: .66rem; color: var(--text-muted); display: block; margin-top: 10px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ── RESEARCH QUESTION / REFRAME ── */
+.rq-box  { background: var(--bg); border: 1px solid var(--border); padding: 22px; border-radius: 6px; font-size: .82rem; line-height: 1.9; color: var(--text-md); margin-top: 14px; }
+.rq-anns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rq-ann  { font-family: var(--font-mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+.hl-y { background: #FFF3B0; padding: 1px 3px; border-radius: 2px; }
+.hl-g { background: #C8F0D0; padding: 1px 3px; border-radius: 2px; }
+.hl-p { background: #E8D5F0; padding: 1px 3px; border-radius: 2px; }
+.hl-o { background: #FFE0C0; padding: 1px 3px; border-radius: 2px; }
+
+/* ── FIELD GRID ── */
+.field-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 14px; }
+.field-img  { background: var(--bg); border: 1px solid var(--border); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: .5rem; color: var(--text-muted); text-transform: uppercase; border-radius: 3px; text-align: center; padding: 6px; line-height: 1.5; }
+.field-cap  { font-size: .6rem; color: var(--text-muted); margin-top: 5px; text-align: center; line-height: 1.3; }
+
+/* ── STORYBOARD ── */
+.sb-grid  { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 14px; }
+.sb-panel { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.sb-panel.critical { border-color: var(--terracotta); border-width: 1.5px; }
+.sb-sketch { background: var(--bg); height: 110px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sb-panel.critical .sb-sketch { background: #FDF0ED; }
+.sb-foot   { padding: 7px 9px; }
+.sb-num    { font-family: var(--font-mono); font-size: .55rem; color: var(--accent); font-weight: 600; }
+.sb-panel.critical .sb-num { color: var(--terracotta); }
+.sb-cap    { font-size: .65rem; color: var(--text-md); line-height: 1.4; margin-top: 2px; }
+.sb-time   { font-family: var(--font-mono); font-size: .5rem; color: var(--text-muted); }
+
+/* ── DATA CARDS ── */
+.data-row   { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
+.data-card  { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 18px 14px; text-align: center; }
+.data-value { font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; display: block; margin-bottom: 5px; }
+.data-value.danger { color: var(--terracotta); }
+.data-label { font-family: var(--font-mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); line-height: 1.5; }
+
+/* ── DIAGNOSIS CARDS ── */
+.diag-row  { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.diag-card { border: 1px solid var(--border); border-radius: 5px; padding: 16px 18px; display: flex; gap: 16px; align-items: flex-start; }
+.diag-n    { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--accent); opacity: .15; line-height: 1; min-width: 40px; }
+.diag-title { font-size: .8rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.diag-body  { font-size: .72rem; color: var(--text-md); line-height: 1.65; }
+
+/* ── PRINCIPLES ── */
+.princ-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.princ-card { border: 1px solid rgba(255,255,255,.18); border-radius: 5px; padding: 14px 16px; background: rgba(255,255,255,.08); }
+.princ-icon { font-size: 1.3rem; margin-bottom: 8px; display: block; }
+.princ-name { font-weight: 700; font-size: .8rem; color: #fff; margin-bottom: 4px; }
+.princ-desc { font-size: .68rem; color: rgba(255,255,255,.65); line-height: 1.6; }
+
+/* ── PATHS EXPLORED ── */
+.paths-col  { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.path-item  { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.path-head  { padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; }
+.path-head.no  { background: var(--bg); }
+.path-head.yes { background: var(--accent); color: white; }
+.path-label { font-weight: 700; font-size: .76rem; }
+.path-badge { font-family: var(--font-mono); font-size: .5rem; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border-radius: 100px; }
+.path-head.no  .path-badge  { background: #eee; color: var(--text-muted); }
+.path-head.yes .path-badge  { background: rgba(255,255,255,.2); color: white; }
+.path-body { padding: 10px 14px; font-size: .72rem; color: var(--text-md); line-height: 1.65; }
+.path-reason { font-family: var(--font-mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+.path-reason.no  { color: var(--terracotta); }
+.path-reason.yes { color: var(--accent); }
+
+/* ── SERVICE BLUEPRINT ── */
+.bp-wrap { overflow-x: auto; margin-top: 14px; }
+.bp      { width: 100%; border-collapse: collapse; font-size: .62rem; }
+.bp th   { background: var(--accent); color: #fff; padding: 7px 8px; text-align: left; font-weight: 700; font-size: .56rem; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.bp td   { padding: 7px 8px; border: 1px solid var(--border); vertical-align: top; color: var(--text-md); line-height: 1.5; }
+.bp .rl  { font-family: var(--font-mono); font-size: .54rem; font-weight: 600; color: var(--accent); text-transform: uppercase; background: var(--accent-light); white-space: nowrap; }
+.bp .fail{ color: var(--terracotta); font-style: italic; font-size: .58rem; }
+
+/* ── FLOW PROPOSAL ── */
+.flow-steps { display: flex; gap: 0; align-items: flex-start; margin-top: 16px; }
+.fs-item    { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.fs-item + .fs-item::before { content: '→'; position: absolute; left: -8px; top: 14px; color: var(--accent); font-size: .9rem; font-weight: 700; }
+.fs-num     { width: 28px; height: 28px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: .58rem; font-weight: 600; margin-bottom: 6px; }
+.fs-label   { font-size: .65rem; font-weight: 700; color: var(--text); margin-bottom: 3px; line-height: 1.2; }
+.fs-note    { font-size: .58rem; color: var(--text-muted); line-height: 1.3; }
+
+/* ── BEFORE / AFTER ── */
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.ba-box  { border-radius: 5px; padding: 16px; }
+.ba-box.before { background: #FFF0EE; border: 1px solid #F5C4BB; }
+.ba-box.after  { background: var(--accent-light); border: 1px solid #A8D5BE; }
+.ba-lbl  { font-family: var(--font-mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 8px; }
+.ba-box.before .ba-lbl { color: var(--terracotta); }
+.ba-box.after  .ba-lbl { color: var(--accent); }
+.ba-flow { font-size: .72rem; color: var(--text-md); line-height: 1.8; font-style: italic; }
+.ba-meta { font-family: var(--font-mono); font-size: .54rem; margin-top: 8px; }
+.ba-box.before .ba-meta { color: var(--terracotta); }
+.ba-box.after  .ba-meta { color: var(--accent); }
+
+/* ── METRICS ── */
+.metric-row  { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 14px; }
+.metric-card { border: 1px solid rgba(255,255,255,.15); border-radius: 5px; padding: 16px; background: rgba(255,255,255,.06); }
+.metric-icon { font-size: 1.5rem; margin-bottom: 6px; display: block; }
+.metric-val  { font-size: 1.6rem; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.metric-lbl  { font-family: var(--font-mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .08em; opacity: .65; line-height: 1.5; }
+
+/* ── RISK ITEMS ── */
+.risk-list  { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.risk-item  { display: flex; gap: 12px; align-items: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 12px 14px; }
+.risk-dot   { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); flex-shrink: 0; margin-top: 4px; }
+.risk-title { font-size: .73rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.risk-body  { font-size: .68rem; color: var(--text-md); line-height: 1.55; }
+
+/* ── NORTH STAR ── */
+.north-star { background: var(--accent); border-radius: 6px; padding: 16px 20px; margin-top: 14px; display: flex; align-items: center; gap: 14px; }
+.ns-star    { font-size: 1.6rem; }
+.ns-lbl     { font-family: var(--font-mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.55); margin-bottom: 4px; }
+.ns-text    { font-size: .85rem; font-weight: 700; color: white; line-height: 1.4; }
+
+/* ── CLOSING ── */
+.closing-content { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0; }
+.closing-quote { font-family: var(--font-serif); font-size: clamp(1.5rem,2.5vw,2.1rem); line-height: 1.3; color: #fff; margin-bottom: 24px; }
+.closing-sub   { font-size: .78rem; color: rgba(255,255,255,.6); line-height: 1.8; max-width: 380px; }
+.closing-author{ margin-top: 40px; }
+.closing-name  { font-weight: 800; font-size: .9rem; color: #fff; }
+.closing-role  { font-family: var(--font-mono); font-size: .53rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.45); margin-top: 4px; }
+
+/* ── CONTACT ── */
+.c-head  { font-family: var(--font-serif); font-size: clamp(1.8rem,3vw,2.6rem); line-height: 1.1; margin-bottom: 14px; }
+.c-sub   { font-size: .78rem; color: var(--text-muted); max-width: 340px; line-height: 1.75; margin-bottom: 28px; }
+.c-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.c-lnk   { font-family: var(--font-mono); font-size: .58rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 4px; text-decoration: none; transition: all .2s; }
+.c-lnk:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--border); }
+
+@media (max-width: 960px) {
+  .sidebar { display: none; }
+  main { margin-left: 0; }
+  .spread { grid-template-columns: 1fr; }
+  .page + .page { border-left: none; border-top: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar">
+  <div class="sb-name">Romenig Cintra</div>
+  <div class="sb-role">Psicólogo · Designer de Serviços</div>
+  <div class="sb-hr"></div>
+  <div class="sb-cat">Registro Assistido</div>
+  <a href="#intro"      class="nav-link active">Apresentação</a>
+  <a href="#context"    class="nav-link">Contexto</a>
+  <a href="#research"   class="nav-link">Pesquisa</a>
+  <a href="#quotes"     class="nav-link">Insights</a>
+  <a href="#storyboard" class="nav-link">Jornada</a>
+  <a href="#solution"   class="nav-link">Solução</a>
+  <a href="#blueprint"  class="nav-link">Blueprint</a>
+  <a href="#principles" class="nav-link">Princípios</a>
+  <a href="#impact"     class="nav-link">Impacto</a>
+  <a href="#closing"    class="nav-link">Encerramento</a>
+  <div class="sb-foot">ImpulsoGov · Teste Técnico<br>Designer de Serviços Sênior · 2026</div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 1 — COVER + PROJECT INTRO
+══════════════════════════════════════════════════ -->
+<section class="spread" id="intro">
+
+  <div class="cover-left">
+    <div class="cover-bar"></div>
+    <div class="cover-eyebrow">ImpulsoGov · Teste Técnico · Designer de Serviços Sênior</div>
+    <div class="cover-title">REGISTRO<br><span>ASSISTIDO</span></div>
+    <p class="cover-sub">Redesenhando o registro de acolhimentos em saúde mental na Atenção Primária à Saúde — do diagnóstico sistêmico à proposta fundamentada.</p>
+    <div class="cover-num">Case Study · Abril 2026</div>
+  </div>
+
+  <div class="page bg-alt" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="eyebrow">Teste Técnico · Solo Project · ImpulsoGov</div>
+    <div class="proj-name"><b>REGISTRO</b>ASSISTIDO</div>
+    <div class="proj-tag">Redesign do registro de acolhimentos em APS</div>
+    <p class="body-text" style="margin-top:0">O desafio era propor caminhos para melhorar o registro de acolhimentos em saúde mental na Atenção Primária à Saúde — o recorte operacional de um programa que a ImpulsoGov já conduz.</p>
+    <p class="body-text">Este trabalho não entrega apenas uma solução. Entrega o processo: diagnóstico do ecossistema, análise de falhas, princípios de design, caminhos explorados e descartados, e uma proposta fundamentada em evidências reais.</p>
+    <div class="meta-block">
+      <div class="meta-row"><strong>Modalidade</strong> Solo Project</div>
+      <div class="meta-row"><strong>Contexto</strong> Atenção Primária à Saúde (APS)</div>
+      <div class="meta-row"><strong>Usuário-foco</strong> ACS capacitados em SM em campo</div>
+      <div class="meta-row"><strong>Entregável</strong> Diagnóstico + Proposta de serviço</div>
+      <div class="meta-row"><strong>Duração</strong> Teste técnico — Abril 2026</div>
+    </div>
+    <div class="inst">IMPULSOGOV · DESIGNER DE SERVIÇOS SÊNIOR · 2026
+      <span class="inst-bar"></span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 2 — WHY DO THIS? + ECOSYSTEM MAP
+══════════════════════════════════════════════════ -->
+<section class="spread" id="context">
+
+  <div class="page">
+    <div class="v-label">WHY DO THIS?</div>
+    <div class="s-label">O Desafio e o Contexto</div>
+    <p class="body-text">A ImpulsoGov conduz um programa para qualificar acolhimentos em saúde mental na APS. O registro — a etapa que garante rastreabilidade, continuidade e dados para o sistema — é o ponto crítico: muitos profissionais não registram, ou registram de forma inconsistente e tardia.</p>
+    <p class="body-text">Não se trata de falta de ferramentas. Existem três: o PEC (prontuário oficial), um bot WhatsApp da ImpulsoGov e o caderno físico comprado pelos próprios profissionais. Nenhuma delas foi desenhada para o momento e contexto real em que o registro precisa acontecer.</p>
+    <p class="body-text">Este trabalho parte do pressuposto de que o problema não é de motivação nem de conhecimento — capacitações já foram realizadas sem impacto na adesão. O problema é estrutural e de timing.</p>
+
+    <!-- Circular diagram: 3 tools + gap no centro -->
+    <svg viewBox="0 0 360 260" style="width:100%;margin-top:20px" xmlns="http://www.w3.org/2000/svg">
+      <!-- Centro: GAP -->
+      <circle cx="180" cy="130" r="52" fill="#FDF0ED" stroke="#C4634A" stroke-width="1.5"/>
+      <text x="180" y="125" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9.5" font-weight="800" fill="#C4634A">REGISTRO</text>
+      <text x="180" y="139" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9.5" font-weight="800" fill="#C4634A">NÃO OCORRE</text>
+      <!-- PEC — topo -->
+      <rect x="110" y="8" width="140" height="36" rx="5" fill="#2D7D5A"/>
+      <text x="180" y="23" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#fff">PEC (e-SUS APS)</text>
+      <text x="180" y="37" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(255,255,255,.75)">Oficial · PC + internet · SOAP</text>
+      <line x1="180" y1="44" x2="180" y2="78" stroke="#2D7D5A" stroke-width="1.2" stroke-dasharray="4"/>
+      <!-- Bot WhatsApp — direita -->
+      <rect x="254" y="112" width="106" height="36" rx="5" fill="#C4634A"/>
+      <text x="307" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#fff">Bot WhatsApp</text>
+      <text x="307" y="141" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(255,255,255,.75)">CSAT 38% · Isolado</text>
+      <line x1="254" y1="130" x2="232" y2="130" stroke="#C4634A" stroke-width="1.2" stroke-dasharray="4"/>
+      <!-- Caderno — esquerda -->
+      <rect x="0" y="112" width="106" height="36" rx="5" fill="#8B6914"/>
+      <text x="53" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#fff">Caderno Físico</text>
+      <text x="53" y="141" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(255,255,255,.75)">Comprado · Não rastreável</text>
+      <line x1="106" y1="130" x2="128" y2="130" stroke="#8B6914" stroke-width="1.2" stroke-dasharray="4"/>
+      <!-- Insight embaixo -->
+      <rect x="40" y="212" width="280" height="42" rx="4" fill="#F7F5F2" stroke="#E2DDD8" stroke-width="1"/>
+      <text x="180" y="228" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#707070" font-weight="500" letter-spacing="0.05em">INTEGRAÇÃO POSSÍVEL</text>
+      <text x="180" y="242" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#3D3D3D">PEC ↔ ImpulsoGov via LEDI APS (Thrift/XML)</text>
+    </svg>
+
+    <div class="mtags">
+      <span class="mtag">Ecossistema de ferramentas</span>
+      <span class="mtag">Análise de contexto</span>
+      <span class="mtag">Falha de integração</span>
+    </div>
+  </div>
+
+  <div class="page bg-alt">
+    <div class="v-label muted">ECOSYSTEM ANALYSIS</div>
+    <div class="s-label">Por que as soluções atuais falham</div>
+
+    <!-- Tabela comparativa simples -->
+    <table style="width:100%;border-collapse:collapse;font-size:.68rem;margin-top:14px">
+      <thead>
+        <tr>
+          <th style="background:#2D7D5A;color:#fff;padding:8px 9px;text-align:left;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700">Critério</th>
+          <th style="background:#2D7D5A;color:#fff;padding:8px 9px;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;text-align:center">PEC</th>
+          <th style="background:#2D7D5A;color:#fff;padding:8px 9px;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;text-align:center">Caderno</th>
+          <th style="background:#2D7D5A;color:#fff;padding:8px 9px;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;text-align:center">Bot</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #E2DDD8">
+          <td style="padding:8px 9px;font-weight:600;color:#1A1A1A">Acesso em campo</td>
+          <td style="padding:8px 9px;text-align:center;color:#C4634A;font-weight:700">✕ PC</td>
+          <td style="padding:8px 9px;text-align:center;color:#2D7D5A;font-weight:700">✓</td>
+          <td style="padding:8px 9px;text-align:center;color:#8B6914;font-weight:700">◑ Net</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E2DDD8;background:#fafaf8">
+          <td style="padding:8px 9px;font-weight:600;color:#1A1A1A">Dados ao governo</td>
+          <td style="padding:8px 9px;text-align:center;color:#2D7D5A;font-weight:700">✓</td>
+          <td style="padding:8px 9px;text-align:center;color:#C4634A;font-weight:700">✕</td>
+          <td style="padding:8px 9px;text-align:center;color:#C4634A;font-weight:700">✕</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E2DDD8">
+          <td style="padding:8px 9px;font-weight:600;color:#1A1A1A">PHQ-9 / GAD-7</td>
+          <td style="padding:8px 9px;text-align:center;color:#C4634A;font-weight:700">✕</td>
+          <td style="padding:8px 9px;text-align:center;color:#8B6914;font-weight:700">◑</td>
+          <td style="padding:8px 9px;text-align:center;color:#2D7D5A;font-weight:700">✓</td>
+        </tr>
+        <tr style="border-bottom:1px solid #E2DDD8;background:#fafaf8">
+          <td style="padding:8px 9px;font-weight:600;color:#1A1A1A">Funciona offline</td>
+          <td style="padding:8px 9px;text-align:center;color:#C4634A;font-weight:700">✕</td>
+          <td style="padding:8px 9px;text-align:center;color:#2D7D5A;font-weight:700">✓</td>
+          <td style="padding:8px 9px;text-align:center;color:#C4634A;font-weight:700">✕</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 9px;font-weight:600;color:#1A1A1A">Satisfação</td>
+          <td style="padding:8px 9px;text-align:center;color:#8B6914;font-weight:700">Baixa</td>
+          <td style="padding:8px 9px;text-align:center;color:#8B6914;font-weight:700">Precário</td>
+          <td style="padding:8px 9px;text-align:center;color:#C4634A;font-weight:700">38%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="s-hr"></div>
+    <div class="s-label" style="margin-top:0">Por que o bot falhou</div>
+    <p class="body-text" style="margin-top:0">O bot transferiu a fricção de meio, mas manteve a mesma lógica: parar, lembrar, digitar. A carga cognitiva permanece idêntica. Além disso, o WhatsApp compete com mensagens pessoais, gerando distração e abandono no meio do fluxo de registro.</p>
+    <p class="body-text">Nenhuma das três soluções foi desenhada para o contexto real do campo: sem internet estável, sem PC disponível, com alta carga cognitiva acumulada e múltiplas interrupções ao longo do dia.</p>
+
+    <div class="mtags">
+      <span class="mtag">Análise comparativa</span>
+      <span class="mtag">Falha de timing</span>
+      <span class="mtag muted">38% CSAT</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 3 — PRIMARY RESEARCH + EVIDENCE
+══════════════════════════════════════════════════ -->
+<section class="spread" id="research">
+
+  <div class="page">
+    <div class="v-label">PRIMARY RESEARCH</div>
+    <div class="s-label">O Usuário — Perfil e Contexto de Campo</div>
+    <p class="body-text">Denilson é ACS em Jacarezinho. Foi capacitado para conduzir acolhimentos em saúde mental e atua inteiramente em campo — sem mesa fixa, sem PC próprio, em rotas que atravessam múltiplas residências ao longo do dia.</p>
+    <p class="body-text">Seu contexto impõe restrições reais: conectividade instável, PC compartilhado com fila de espera, alta carga cognitiva acumulada e interrupções constantes. O momento entre terminar um acolhimento e ter acesso a uma ferramenta de registro pode durar horas.</p>
+
+    <!-- Field grid: 6 contextos do campo -->
+    <div class="field-grid">
+      <div>
+        <div class="field-img" style="background:var(--accent-light);border-color:#A8D5BE">
+          📋<br>Roteiro de visitas
+        </div>
+        <div class="field-cap">Múltiplas linhas por dia</div>
+      </div>
+      <div>
+        <div class="field-img" style="background:#FDF0ED;border-color:#F5C4BB">
+          🏠<br>Domicílio do paciente
+        </div>
+        <div class="field-cap">Sem equipamento disponível</div>
+      </div>
+      <div>
+        <div class="field-img" style="background:#FDF0ED;border-color:#F5C4BB">
+          📵<br>Sem sinal de internet
+        </div>
+        <div class="field-cap">Conectividade instável</div>
+      </div>
+      <div>
+        <div class="field-img">
+          🖥<br>PC compartilhado
+        </div>
+        <div class="field-cap">Fila na UBS ao retornar</div>
+      </div>
+      <div>
+        <div class="field-img">
+          ⏰<br>Gap de horas
+        </div>
+        <div class="field-cap">Entre atender e registrar</div>
+      </div>
+      <div>
+        <div class="field-img" style="background:#FDF0ED;border-color:#F5C4BB">
+          😓<br>Carga cognitiva alta
+        </div>
+        <div class="field-cap">Fim do dia — exaustão</div>
+      </div>
+    </div>
+
+    <div class="mtags">
+      <span class="mtag">Observação de campo</span>
+      <span class="mtag">Pesquisa contextual</span>
+      <span class="mtag">Análise de restrições</span>
+    </div>
+  </div>
+
+  <div class="page bg-alt">
+    <div class="v-label muted">EVIDENCE ANALYSIS</div>
+    <div class="s-label">Por que o registro não acontece — dados</div>
+
+    <div class="data-row">
+      <div class="data-card">
+        <span class="data-value danger">61%</span>
+        <span class="data-label">aponta falta de tempo como barreira</span>
+      </div>
+      <div class="data-card">
+        <span class="data-value danger">54%</span>
+        <span class="data-label">sem horário definido para registrar</span>
+      </div>
+      <div class="data-card">
+        <span class="data-value danger">38%</span>
+        <span class="data-label">CSAT do bot WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="s-hr"></div>
+    <div class="s-label" style="margin-top:0">Dado mais revelador</div>
+    <p class="body-text" style="margin-top:0">Capacitações foram realizadas sem qualquer impacto na adesão ao registro. Isso elimina a hipótese de falta de conhecimento ou motivação — o problema é estrutural, não comportamental.</p>
+    <p class="body-text">Apenas 27% registram logo após o atendimento — o único momento em que os dados ainda estão íntegros na memória de trabalho. Os 73% restantes registram horas depois, ou não registram.</p>
+
+    <div class="s-hr"></div>
+    <div class="s-label" style="margin-top:0">Modelo BJ Fogg — onde a cadeia quebra</div>
+    <p class="body-text" style="margin-top:0">Comportamento = Motivação × Habilidade × Gatilho.</p>
+    <p class="body-text" style="margin-top:6px"><strong>Motivação existe</strong> — profissionais entendem a importância.<br><strong>Habilidade está restringida</strong> — o campo impede uso das ferramentas.<br><strong>Gatilho está ausente</strong> — nada aciona o comportamento no momento certo.</p>
+
+    <div class="mtags">
+      <span class="mtag">Dados quantitativos</span>
+      <span class="mtag">Modelo Fogg</span>
+      <span class="mtag muted">Capacitação sem efeito</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 4 — QUOTES + PROBLEM REFRAME
+══════════════════════════════════════════════════ -->
+<section class="spread" id="quotes">
+
+  <div class="page">
+    <div class="q-intro">Os insights que ancoraram o diagnóstico:</div>
+
+    <div class="quote-block">
+      <span class="q-num">01</span>
+      <div class="q-text">"Não é falta de ferramenta. Existem três. Nenhuma foi desenhada para o momento real do registro."</div>
+      <span class="q-cite">Diagnóstico de ecossistema — análise das soluções existentes</span>
+    </div>
+
+    <div class="quote-block">
+      <span class="q-num">02</span>
+      <div class="q-text">"O gap entre atender e registrar é onde a informação se perde. Quanto maior, pior a qualidade."</div>
+      <span class="q-cite">Análise do fluxo de campo — falha de timing</span>
+    </div>
+
+    <div class="quote-block">
+      <span class="q-num">03</span>
+      <div class="q-text">"Capacitação sem impacto na adesão. Informação não muda comportamento quando a fricção é estrutural."</div>
+      <span class="q-cite">Dado crítico — análise de evidências</span>
+    </div>
+  </div>
+
+  <div class="page bg-alt">
+    <div class="v-label muted">PROBLEM REFRAME</div>
+    <div class="s-label">A pergunta que guiou a proposta</div>
+
+    <div class="rq-box">
+      Como <span class="hl-g">integrar o registro</span> à rotina do ACS, <span class="hl-y">reduzindo esforço cognitivo</span> e eliminando a dependência de <span class="hl-p">memória e disciplina</span>, de forma que os dados cheguem ao sistema oficial <span class="hl-o">no momento certo</span>?
+    </div>
+
+    <div class="rq-anns">
+      <span class="rq-ann" style="background:#C8F0D0;padding:2px 8px;border-radius:3px">● comportamento alvo</span>
+      <span class="rq-ann" style="background:#FFF3B0;padding:2px 8px;border-radius:3px">● design de produto</span>
+      <span class="rq-ann" style="background:#E8D5F0;padding:2px 8px;border-radius:3px">● barreira a eliminar</span>
+      <span class="rq-ann" style="background:#FFE0C0;padding:2px 8px;border-radius:3px">● contexto operacional</span>
+    </div>
+
+    <div class="s-hr"></div>
+    <div class="s-label" style="margin-top:0">Três diagnósticos que a pergunta encapsula</div>
+
+    <div class="diag-row" style="gap:10px;margin-top:10px">
+      <div class="diag-card" style="padding:13px 16px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div class="diag-n" style="font-size:1.6rem;min-width:32px">01</div>
+          <div>
+            <div class="diag-title" style="font-size:.76rem">Não é falta de ferramenta</div>
+            <div class="diag-body" style="font-size:.69rem">Existem 3. O problema é que nenhuma serve ao contexto real de campo.</div>
+          </div>
+        </div>
+      </div>
+      <div class="diag-card" style="padding:13px 16px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div class="diag-n" style="font-size:1.6rem;min-width:32px">02</div>
+          <div>
+            <div class="diag-title" style="font-size:.76rem">Não é falta de motivação</div>
+            <div class="diag-body" style="font-size:.69rem">Capacitações sem impacto. A fricção é estrutural, não atitudinal.</div>
+          </div>
+        </div>
+      </div>
+      <div class="diag-card" style="padding:13px 16px;border-color:var(--terracotta)">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div class="diag-n" style="font-size:1.6rem;min-width:32px;color:var(--terracotta)">03</div>
+          <div>
+            <div class="diag-title" style="font-size:.76rem;color:var(--terracotta)">É uma falha de timing</div>
+            <div class="diag-body" style="font-size:.69rem">O gap entre atender e registrar é onde a informação se perde definitivamente.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 5 — STORYBOARD + PATHS EXPLORED
+══════════════════════════════════════════════════ -->
+<section class="spread" id="storyboard">
+
+  <div class="page">
+    <div class="v-label muted">STORYBOARDING</div>
+    <div class="s-label">Jornada do Denilson — Um dia de campo</div>
+    <p class="body-text">ACS em Jacarezinho. Capacitado para acolhimento em saúde mental. A jornada mostra onde a informação se perde.</p>
+
+    <div class="sb-grid" style="grid-template-columns:repeat(3,1fr)">
+
+      <!-- 1 UBS -->
+      <div class="sb-panel">
+        <div class="sb-sketch">
+          <svg viewBox="0 0 130 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="18" r="8" fill="#FEF9C3" stroke="#EAB308" stroke-width="1"/>
+            <rect x="38" y="30" width="48" height="36" rx="2" fill="#E8F5EF" stroke="#2D7D5A" stroke-width="1.2"/>
+            <polygon points="32,32 62,14 92,32" fill="#2D7D5A" opacity="0.8"/>
+            <rect x="56" y="20" width="10" height="3.5" rx="0.8" fill="white"/>
+            <rect x="59.5" y="16.5" width="3.5" height="10" rx="0.8" fill="white"/>
+            <rect x="54" y="50" width="14" height="16" rx="0.8" fill="#2D7D5A" opacity="0.45"/>
+            <rect x="40" y="41" width="10" height="9" rx="0.8" fill="white" stroke="#2D7D5A" stroke-width="0.7"/>
+            <rect x="74" y="41" width="10" height="9" rx="0.8" fill="white" stroke="#2D7D5A" stroke-width="0.7"/>
+            <line x1="25" y1="66" x2="105" y2="66" stroke="#E2DDD8" stroke-width="1"/>
+            <circle cx="18" cy="50" r="4.5" fill="#1A1A1A"/>
+            <line x1="18" y1="54.5" x2="18" y2="63" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="18" y1="57" x2="14" y2="62" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="18" y1="57" x2="22" y2="62" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="18" y1="63" x2="15" y2="68" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="18" y1="63" x2="21" y2="68" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="23" y1="55" x2="30" y2="55" stroke="#2D7D5A" stroke-width="0.8" stroke-dasharray="2"/>
+            <polygon points="30,52.5 34,55 30,57.5" fill="#2D7D5A"/>
+          </svg>
+        </div>
+        <div class="sb-foot">
+          <div class="sb-num">01</div>
+          <div class="sb-time">07:30</div>
+          <div class="sb-cap">Chega à UBS. Organiza o dia.</div>
+        </div>
+      </div>
+
+      <!-- 2 Visitas -->
+      <div class="sb-panel">
+        <div class="sb-sketch">
+          <svg viewBox="0 0 130 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="36" width="30" height="26" rx="1.5" fill="#F7F5F2" stroke="#707070" stroke-width="1"/>
+            <polygon points="1,38 19,22 37,38" fill="#3D3D3D" opacity="0.7"/>
+            <rect x="13" y="52" width="12" height="10" rx="0.8" fill="#9CA3AF"/>
+            <rect x="5" y="42" width="8" height="7" rx="0.8" fill="white" stroke="#9CA3AF" stroke-width="0.6"/>
+            <rect x="94" y="40" width="30" height="24" rx="1.5" fill="#F7F5F2" stroke="#707070" stroke-width="1"/>
+            <polygon points="91,42 109,26 127,42" fill="#3D3D3D" opacity="0.7"/>
+            <rect x="102" y="54" width="12" height="10" rx="0.8" fill="#9CA3AF"/>
+            <line x1="4" y1="62" x2="126" y2="62" stroke="#E2DDD8" stroke-width="1.2"/>
+            <circle cx="62" cy="46" r="5" fill="#1A1A1A"/>
+            <line x1="62" y1="51" x2="62" y2="61" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="62" y1="54" x2="55" y2="60" stroke="#1A1A1A" stroke-width="1.5"/>
+            <rect x="65" y="52" width="8" height="11" rx="0.8" fill="white" stroke="#1A1A1A" stroke-width="0.8"/>
+            <line x1="62" y1="54" x2="65" y2="55" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="67" y1="55" x2="71" y2="55" stroke="#2D7D5A" stroke-width="0.7"/>
+            <line x1="67" y1="58" x2="71" y2="58" stroke="#2D7D5A" stroke-width="0.7"/>
+            <line x1="62" y1="61" x2="59" y2="67" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="62" y1="61" x2="65" y2="67" stroke="#1A1A1A" stroke-width="1.5"/>
+            <path d="M 37 56 Q 50 46 62 50" stroke="#2D7D5A" stroke-width="0.8" fill="none" stroke-dasharray="2.5"/>
+            <path d="M 62 50 Q 76 46 94 56" stroke="#2D7D5A" stroke-width="0.8" fill="none" stroke-dasharray="2.5"/>
+          </svg>
+        </div>
+        <div class="sb-foot">
+          <div class="sb-num">02</div>
+          <div class="sb-time">08:00</div>
+          <div class="sb-cap">Visitas domiciliares. Múltiplas linhas.</div>
+        </div>
+      </div>
+
+      <!-- 3 Acolhimento -->
+      <div class="sb-panel">
+        <div class="sb-sketch">
+          <svg viewBox="0 0 130 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="114" height="58" rx="3" fill="#F0FDF4" stroke="#A8D5BE" stroke-width="1"/>
+            <ellipse cx="65" cy="22" rx="18" ry="9" fill="white" stroke="#2D7D5A" stroke-width="0.8"/>
+            <line x1="55" y1="30" x2="60" y2="36" stroke="#2D7D5A" stroke-width="0.7"/>
+            <line x1="55" y1="31" x2="65" y2="31" stroke="#2D7D5A" stroke-width="0.6"/>
+            <line x1="65" y1="31" x2="75" y2="31" stroke="#2D7D5A" stroke-width="0.6"/>
+            <circle cx="36" cy="38" r="5.5" fill="#1A1A1A"/>
+            <rect x="28" y="43" width="16" height="16" rx="2.5" fill="#1A1A1A" opacity="0.75"/>
+            <line x1="28" y1="49" x2="21" y2="54" stroke="#1A1A1A" stroke-width="1.3"/>
+            <line x1="44" y1="49" x2="50" y2="54" stroke="#1A1A1A" stroke-width="1.3"/>
+            <line x1="32" y1="59" x2="30" y2="66" stroke="#1A1A1A" stroke-width="1.3"/>
+            <line x1="40" y1="59" x2="42" y2="66" stroke="#1A1A1A" stroke-width="1.3"/>
+            <rect x="28" y="62" width="26" height="5" rx="1.5" fill="#CBD5E1"/>
+            <circle cx="92" cy="38" r="5.5" fill="#6B7280"/>
+            <rect x="84" y="43" width="16" height="16" rx="2.5" fill="#9CA3AF" opacity="0.8"/>
+            <line x1="84" y1="49" x2="77" y2="54" stroke="#9CA3AF" stroke-width="1.3"/>
+            <line x1="100" y1="49" x2="107" y2="54" stroke="#9CA3AF" stroke-width="1.3"/>
+            <line x1="88" y1="59" x2="86" y2="66" stroke="#9CA3AF" stroke-width="1.3"/>
+            <line x1="96" y1="59" x2="98" y2="66" stroke="#9CA3AF" stroke-width="1.3"/>
+            <rect x="84" y="62" width="26" height="5" rx="1.5" fill="#CBD5E1"/>
+          </svg>
+        </div>
+        <div class="sb-foot">
+          <div class="sb-num">03</div>
+          <div class="sb-time">10:30</div>
+          <div class="sb-cap">Acolhimento SM. ~60 minutos.</div>
+        </div>
+      </div>
+
+      <!-- 4 CRÍTICO -->
+      <div class="sb-panel critical">
+        <div class="sb-sketch">
+          <svg viewBox="0 0 130 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="130" height="80" fill="#FDF0ED"/>
+            <circle cx="95" cy="22" r="13" fill="white" stroke="#C4634A" stroke-width="1.3"/>
+            <line x1="95" y1="22" x2="95" y2="14" stroke="#C4634A" stroke-width="1.3"/>
+            <line x1="95" y1="22" x2="103" y2="27" stroke="#C4634A" stroke-width="1.3"/>
+            <circle cx="95" cy="22" r="1.8" fill="#C4634A"/>
+            <circle cx="32" cy="32" r="5.5" fill="#1A1A1A"/>
+            <line x1="32" y1="37.5" x2="32" y2="50" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="32" y1="41" x2="25" y2="47" stroke="#1A1A1A" stroke-width="1.5"/>
+            <rect x="37" y="39" width="7" height="11" rx="1" fill="white" stroke="#1A1A1A" stroke-width="0.8"/>
+            <line x1="32" y1="41" x2="37" y2="42" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="32" y1="50" x2="29" y2="58" stroke="#1A1A1A" stroke-width="1.5"/>
+            <line x1="32" y1="50" x2="35" y2="58" stroke="#1A1A1A" stroke-width="1.5"/>
+            <!-- dados evaporando -->
+            <rect x="52" y="22" width="20" height="13" rx="1.5" fill="white" stroke="#94A3B8" stroke-width="0.8" opacity="0.9"/>
+            <line x1="54" y1="26" x2="70" y2="26" stroke="#94A3B8" stroke-width="0.7"/>
+            <line x1="54" y1="29" x2="68" y2="29" stroke="#94A3B8" stroke-width="0.7"/>
+            <line x1="54" y1="32" x2="66" y2="32" stroke="#94A3B8" stroke-width="0.7"/>
+            <circle cx="75" cy="18" r="2.5" fill="#F5C4BB" opacity="0.7"/>
+            <circle cx="82" cy="12" r="2" fill="#F5C4BB" opacity="0.5"/>
+            <circle cx="88" cy="7"  r="1.5" fill="#F5C4BB" opacity="0.3"/>
+            <!-- exclamação -->
+            <circle cx="108" cy="56" r="11" fill="#C4634A"/>
+            <rect x="105.5" y="49" width="5" height="8" rx="1.5" fill="white"/>
+            <circle cx="108" cy="62" r="2" fill="white"/>
+            <text x="65" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#C4634A" font-weight="700" letter-spacing="1">REGISTRAR OU PERDER</text>
+          </svg>
+        </div>
+        <div class="sb-foot">
+          <div class="sb-num">04 ⚠</div>
+          <div class="sb-time">11:30</div>
+          <div class="sb-cap">Momento crítico. Dados evaporam.</div>
+        </div>
+      </div>
+
+      <!-- 5 PC compartilhado -->
+      <div class="sb-panel">
+        <div class="sb-sketch">
+          <svg viewBox="0 0 130 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="34" y="28" width="36" height="24" rx="1.5" fill="#1E293B" stroke="#475569" stroke-width="0.8"/>
+            <rect x="36" y="30" width="32" height="20" rx="0.8" fill="#0F172A"/>
+            <rect x="38" y="32" width="16" height="2.5" rx="0.4" fill="#2D7D5A" opacity="0.7"/>
+            <rect x="38" y="36" width="12" height="1.8" rx="0.4" fill="#475569"/>
+            <rect x="38" y="39" width="14" height="1.8" rx="0.4" fill="#475569"/>
+            <rect x="38" y="42" width="10" height="1.8" rx="0.4" fill="#475569"/>
+            <rect x="49" y="52" width="6" height="2.5" rx="0.8" fill="#475569"/>
+            <rect x="44" y="54.5" width="16" height="1.5" rx="0.8" fill="#94A3B8"/>
+            <line x1="20" y1="56" x2="110" y2="56" stroke="#E2DDD8" stroke-width="1"/>
+            <circle cx="52" cy="20" r="5" fill="#1A1A1A"/>
+            <line x1="52" y1="25" x2="52" y2="37" stroke="#1A1A1A" stroke-width="1.3"/>
+            <line x1="52" y1="29" x2="46" y2="35" stroke="#1A1A1A" stroke-width="1.3"/>
+            <line x1="52" y1="29" x2="58" y2="35" stroke="#1A1A1A" stroke-width="1.3"/>
+            <line x1="52" y1="37" x2="49" y2="44" stroke="#1A1A1A" stroke-width="1.3"/>
+            <line x1="52" y1="37" x2="55" y2="44" stroke="#1A1A1A" stroke-width="1.3"/>
+            <circle cx="90" cy="34" r="4" fill="#9CA3AF"/>
+            <line x1="90" y1="38" x2="90" y2="47" stroke="#9CA3AF" stroke-width="1.1"/>
+            <circle cx="105" cy="37" r="3.5" fill="#CBD5E1"/>
+            <line x1="105" y1="40.5" x2="105" y2="49" stroke="#CBD5E1" stroke-width="1"/>
+            <circle cx="20" cy="16" r="8" fill="white" stroke="#94A3B8" stroke-width="0.8"/>
+            <line x1="20" y1="16" x2="20" y2="11" stroke="#94A3B8" stroke-width="1"/>
+            <line x1="20" y1="16" x2="25" y2="16" stroke="#94A3B8" stroke-width="1"/>
+            <text x="20" y="30" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#707070">14:00</text>
+          </svg>
+        </div>
+        <div class="sb-foot">
+          <div class="sb-num">05</div>
+          <div class="sb-time">14:00</div>
+          <div class="sb-cap">Retorno à UBS. PC com fila.</div>
+        </div>
+      </div>
+
+      <!-- 6 CRÍTICO — exausto -->
+      <div class="sb-panel critical">
+        <div class="sb-sketch">
+          <svg viewBox="0 0 130 80" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="130" height="80" fill="#FDF0ED"/>
+            <rect x="20" y="50" width="72" height="4" rx="0.8" fill="#94A3B8"/>
+            <line x1="24" y1="54" x2="24" y2="68" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="88" y1="54" x2="88" y2="68" stroke="#94A3B8" stroke-width="1.5"/>
+            <rect x="38" y="28" width="36" height="24" rx="1.5" fill="#1E293B" stroke="#C4634A" stroke-width="0.9"/>
+            <rect x="40" y="30" width="32" height="20" rx="0.8" fill="#0F172A"/>
+            <text x="56" y="43" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#EF4444">!</text>
+            <rect x="40" y="46" width="12" height="1.8" rx="0.4" fill="#374151"/>
+            <rect x="40" y="49" width="16" height="1.8" rx="0.4" fill="#374151"/>
+            <rect x="49" y="52" width="6" height="2.5" rx="0.8" fill="#475569"/>
+            <rect x="44" y="54.5" width="16" height="1.5" rx="0.8" fill="#94A3B8"/>
+            <circle cx="24" cy="34" r="5.5" fill="#1A1A1A"/>
+            <path d="M 24 39.5 Q 30 46 40 49" stroke="#1A1A1A" stroke-width="1.5" fill="none"/>
+            <line x1="24" y1="39.5" x2="18" y2="46" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="24" y1="39.5" x2="24" y2="52" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="24" y1="52" x2="21" y2="60" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="24" y1="52" x2="27" y2="60" stroke="#1A1A1A" stroke-width="1.4"/>
+            <text x="12" y="24" font-family="JetBrains Mono,monospace" font-size="7" fill="#94A3B8" opacity="0.6">z</text>
+            <text x="7"  y="17" font-family="JetBrains Mono,monospace" font-size="9" fill="#94A3B8" opacity="0.4">z</text>
+            <circle cx="102" cy="26" r="15" fill="none" stroke="#E2DDD8" stroke-width="3.5"/>
+            <path d="M 102 11 A 15 15 0 0 1 113 38" fill="none" stroke="#C4634A" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="102" y="30" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#C4634A" font-weight="700">27%</text>
+            <text x="102" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#9CA3AF">incompleto</text>
+          </svg>
+        </div>
+        <div class="sb-foot">
+          <div class="sb-num">06 ✕</div>
+          <div class="sb-time">16:30</div>
+          <div class="sb-cap">Registro abandonado. Dados perdidos.</div>
+        </div>
+      </div>
+
+    </div><!-- /sb-grid -->
+
+    <div class="mtags">
+      <span class="mtag muted">07:30 → 16:30</span>
+      <span class="mtag">Gap crítico: 5+ horas</span>
+      <span class="mtag muted">Alta carga cognitiva</span>
+    </div>
+  </div>
+
+  <div class="page bg-alt">
+    <div class="v-label muted">PATHS EXPLORED</div>
+    <div class="s-label">Caminhos explorados e descartados</div>
+    <p class="body-text">Antes de chegar à proposta final, três caminhos foram avaliados com rigor. Dois foram descartados por razões estruturais — não de implementação, mas de inadequação ao contexto real.</p>
+
+    <div class="paths-col">
+      <div class="path-item">
+        <div class="path-head no">
+          <span class="path-label">A. Melhorar o bot WhatsApp</span>
+          <span class="path-badge">Descartado</span>
+        </div>
+        <div class="path-body">
+          Redesenhar o fluxo de conversa, reduzir etapas, simplificar linguagem.
+          <div class="path-reason no">✕ Internet obrigatória. CSAT 38% indica falha estrutural, não de UX. A lógica permanece.</div>
+        </div>
+      </div>
+
+      <div class="path-item">
+        <div class="path-head no">
+          <span class="path-label">B. Modo rápido no PEC (e-SUS)</span>
+          <span class="path-badge">Descartado</span>
+        </div>
+        <div class="path-body">
+          Criar tela simplificada dentro do próprio PEC para registros de saúde mental.
+          <div class="path-reason no">✕ Impossível adicionar variáveis. Governança federal impede alterações no sistema.</div>
+        </div>
+      </div>
+
+      <div class="path-item">
+        <div class="path-head yes">
+          <span class="path-label">C. Voz + IA → Registro Assistido</span>
+          <span class="path-badge">Selecionado</span>
+        </div>
+        <div class="path-body" style="background:var(--accent-light)">
+          Captura por áudio ao final do acolhimento. Transcrição offline, estruturação por LLM, validação pelo profissional, sync duplo (ImpulsoGov + PEC).
+          <div class="path-reason yes">✓ Offline. Imediato. Mínimo esforço cognitivo. Integra com sistema oficial.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtags">
+      <span class="mtag">Design decision</span>
+      <span class="mtag">Voz + IA</span>
+      <span class="mtag">Offline-first</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 6 — PROPOSED SOLUTION + BEFORE/AFTER
+══════════════════════════════════════════════════ -->
+<section class="spread" id="solution">
+
+  <div class="page">
+    <div class="v-label">PROPOSED SOLUTION</div>
+    <div class="s-label">Registro Assistido — O serviço proposto</div>
+    <p class="body-text">O registro como extensão natural do atendimento. Em vez de exigir que o profissional se adapte ao sistema, o sistema se adapta à realidade do cuidado.</p>
+
+    <!-- Fluxo da solução -->
+    <div class="flow-steps" style="margin-top:20px">
+      <div class="fs-item">
+        <div class="fs-num">1</div>
+        <div class="fs-label">Fim do acolhimento</div>
+        <div class="fs-note">Gatilho automático</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-num">2</div>
+        <div class="fs-label">Nudge contextual</div>
+        <div class="fs-note">Geoloc ou timer</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-num">3</div>
+        <div class="fs-label">Grava áudio</div>
+        <div class="fs-note">30–60s · offline</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-num">4</div>
+        <div class="fs-label">STT local</div>
+        <div class="fs-note">Transcrição no device</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-num">5</div>
+        <div class="fs-label">IA estrutura</div>
+        <div class="fs-note">Campos + escalas</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-num">6</div>
+        <div class="fs-label">Valida</div>
+        <div class="fs-note">1 toque · ~2 min</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-num">7</div>
+        <div class="fs-label">Queue offline</div>
+        <div class="fs-note">Armazena local</div>
+      </div>
+      <div class="fs-item">
+        <div class="fs-num">8</div>
+        <div class="fs-label">Sync duplo</div>
+        <div class="fs-note">IG + PEC via LEDI</div>
+      </div>
+    </div>
+
+    <div class="s-hr"></div>
+    <div class="s-label" style="margin-top:0">Fundamentos técnicos</div>
+    <p class="body-text" style="margin-top:0">Whisper rodando localmente para transcrição offline. LLM com prompt de domínio clínico extrai: tipo de acolhimento, queixa principal, PHQ-9, GAD-7, desfecho e encaminhamentos. Gollwitzer (1999): vincular a ação a um momento e lugar específico eleva a execução em até 3×.</p>
+
+    <div class="ba-pair">
+      <div class="ba-box before">
+        <div class="ba-lbl">Antes</div>
+        <div class="ba-flow">Atende → horas → lembrar → PEC ou bot → campo a campo → desiste</div>
+        <div class="ba-meta">⏱ 15–20 min · Alta fricção · Dados incompletos</div>
+      </div>
+      <div class="ba-box after">
+        <div class="ba-lbl">Depois</div>
+        <div class="ba-flow">Atende → lembrete → áudio → IA → valida → sync automático</div>
+        <div class="ba-meta">⏱ ~2 min · Baixa fricção · Dados completos</div>
+      </div>
+    </div>
+
+    <div class="mtags">
+      <span class="mtag">Whisper STT</span>
+      <span class="mtag">LLM domain-specific</span>
+      <span class="mtag">Offline-first</span>
+      <span class="mtag">LEDI APS</span>
+    </div>
+  </div>
+
+  <div class="page bg-alt">
+    <div class="v-label muted">DESIGN PRINCIPLES</div>
+    <div class="s-label">Princípios que qualquer solução válida precisa honrar</div>
+    <p class="body-text">Estes princípios foram derivados do diagnóstico de campo. Funcionam como filtros de decisão — qualquer escolha de design que viole um deles gera o mesmo problema que as soluções anteriores.</p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:5px;padding:14px 16px">
+        <span style="font-size:1.2rem">🌱</span>
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px">Registro como subproduto</div>
+          <div style="font-size:.7rem;color:var(--text-md);line-height:1.6">Deve emergir naturalmente do ato de cuidar, não como tarefa separada e consciente adicionada ao final do dia.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:5px;padding:14px 16px">
+        <span style="font-size:1.2rem">📶</span>
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px">Offline-first obrigatório</div>
+          <div style="font-size:.7rem;color:var(--text-md);line-height:1.6">Sem internet é a condição padrão em campo. Sincronização apenas quando houver conexão — sem penalidade por ausência de sinal.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:5px;padding:14px 16px">
+        <span style="font-size:1.2rem">🧠</span>
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px">Carga cognitiva mínima</div>
+          <div style="font-size:.7rem;color:var(--text-md);line-height:1.6">O profissional narra, não preenche. A estruturação é responsabilidade do sistema, não do usuário.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:5px;padding:14px 16px">
+        <span style="font-size:1.2rem">🔗</span>
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px">Integração real com PEC</div>
+          <div style="font-size:.7rem;color:var(--text-md);line-height:1.6">Dados precisam chegar ao sistema oficial. Solução isolada reproduz exatamente o fracasso do bot.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:5px;padding:14px 16px">
+        <span style="font-size:1.2rem">✅</span>
+        <div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:3px">Validação, não criação</div>
+          <div style="font-size:.7rem;color:var(--text-md);line-height:1.6">O usuário revisa e confirma o que o sistema gerou. Jamais redige do zero sob carga cognitiva alta.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 7 — SERVICE BLUEPRINT
+══════════════════════════════════════════════════ -->
+<section class="spread" id="blueprint">
+
+  <div class="page">
+    <div class="v-label">SERVICE BLUEPRINT</div>
+    <div class="s-label">Mapa do Serviço — Registro Assistido</div>
+    <p class="body-text">O blueprint mapeia cada camada do serviço em seis estágios: do acolhimento ao dado registrado no PEC. A linha de visibilidade separa o que o ACS experimenta do que acontece nos sistemas por trás.</p>
+
+    <div class="bp-wrap">
+      <table class="bp">
+        <thead>
+          <tr>
+            <th style="width:80px">Camada</th>
+            <th>Acolhimento</th>
+            <th>Nudge</th>
+            <th>Captura</th>
+            <th>Validação</th>
+            <th>Sync</th>
+            <th>Integração</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rl" colspan="7" style="text-align:center;font-size:.52rem;letter-spacing:.14em;padding:5px 8px">— LINHA DE VISIBILIDADE —</td>
+          </tr>
+          <tr>
+            <td class="rl">Frontstage</td>
+            <td>SM ~60min</td>
+            <td>Notificação no celular</td>
+            <td>Áudio 30–60s</td>
+            <td>Revisa · confirma</td>
+            <td>Automático</td>
+            <td>Automático</td>
+          </tr>
+          <tr>
+            <td class="rl">Backstage</td>
+            <td>App em standby</td>
+            <td>Geoloc / timer</td>
+            <td>Queue offline</td>
+            <td>STT + LLM</td>
+            <td>Sync manager</td>
+            <td>LEDI → PEC</td>
+          </tr>
+          <tr>
+            <td class="rl">Suporte</td>
+            <td>Capacitação ACS</td>
+            <td>Configuração</td>
+            <td>Modelo clínico APS</td>
+            <td>Prompt engineering</td>
+            <td>Cloud IG</td>
+            <td>Acordo municipal</td>
+          </tr>
+          <tr>
+            <td class="rl" style="color:var(--terracotta)">Falhas</td>
+            <td class="fail">Privacidade</td>
+            <td class="fail">Ignorada</td>
+            <td class="fail">Ruído / sotaque</td>
+            <td class="fail">Erro de IA</td>
+            <td class="fail">Perda de dados</td>
+            <td class="fail">PEC rejeita</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="s-hr"></div>
+    <div class="s-label" style="margin-top:0">Nota sobre falhas</div>
+    <p class="body-text" style="margin-top:0">Cada ponto de falha identificado no blueprint tem um mecanismo de mitigação correspondente na proposta: validação humana obrigatória para erros de IA, criptografia e2e para privacidade, descarte do áudio após transcrição para LGPD, e queue local para perdas de sync.</p>
+
+    <div class="mtags">
+      <span class="mtag">Service Blueprint</span>
+      <span class="mtag">Linha de visibilidade</span>
+      <span class="mtag muted">4 camadas mapeadas</span>
+    </div>
+  </div>
+
+  <div class="page bg-terra">
+    <div class="v-label light">SYSTEM MAP</div>
+    <div class="s-label" style="color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.2);margin-bottom:14px">Mapa de integração sistêmica</div>
+    <p style="font-size:.75rem;line-height:1.8;color:rgba(255,255,255,.75);text-align:justify">O serviço proposto não existe em isolamento. Ele articula três sistemas distintos — o app do ACS, a plataforma ImpulsoGov e o PEC federal — em um fluxo coerente de dados clínicos. O acordo municipal com a gestão local é o enabler crítico para a integração via LEDI APS.</p>
+
+    <!-- System map SVG -->
+    <svg viewBox="0 0 360 240" style="width:100%;margin-top:16px" xmlns="http://www.w3.org/2000/svg">
+      <!-- ACS / App — esquerda -->
+      <circle cx="55" cy="120" r="38" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <text x="55" y="115" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#fff">APP</text>
+      <text x="55" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" font-weight="700" fill="#fff">DO ACS</text>
+      <text x="55" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(255,255,255,.55)">offline-first</text>
+
+      <!-- Centro: Registro Assistido -->
+      <circle cx="180" cy="120" r="44" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2"/>
+      <text x="180" y="113" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="800" fill="#fff">REGISTRO</text>
+      <text x="180" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" font-weight="800" fill="#fff">ASSISTIDO</text>
+      <text x="180" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(255,255,255,.65)">STT + LLM + Queue</text>
+
+      <!-- ImpulsoGov — topo direita -->
+      <circle cx="300" cy="55" r="32" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>
+      <text x="300" y="50" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" font-weight="700" fill="#fff">IMPULSO</text>
+      <text x="300" y="62" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" font-weight="700" fill="#fff">GOV</text>
+      <text x="300" y="74" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(255,255,255,.5)">PHQ-9 · GAD-7</text>
+
+      <!-- PEC — baixo direita -->
+      <circle cx="300" cy="190" r="32" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>
+      <text x="300" y="185" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" font-weight="700" fill="#fff">PEC</text>
+      <text x="300" y="197" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" font-weight="700" fill="#fff">e-SUS APS</text>
+      <text x="300" y="209" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(255,255,255,.5)">LEDI APS</text>
+
+      <!-- Conexões -->
+      <line x1="93" y1="120" x2="136" y2="120" stroke="rgba(255,255,255,.6)" stroke-width="1.5" marker-end="url(#arr-w)"/>
+      <line x1="222" y1="100" x2="272" y2="70" stroke="rgba(255,255,255,.45)" stroke-width="1.2" stroke-dasharray="4"/>
+      <line x1="222" y1="138" x2="272" y2="168" stroke="rgba(255,255,255,.45)" stroke-width="1.2" stroke-dasharray="4"/>
+
+      <defs>
+        <marker id="arr-w" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+          <path d="M0,0 L5,2.5 L0,5Z" fill="rgba(255,255,255,.8)"/>
+        </marker>
+      </defs>
+
+      <!-- Labels de fluxo -->
+      <text x="114" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(255,255,255,.6)">voz</text>
+      <text x="250" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(255,255,255,.5)">granular</text>
+      <text x="250" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(255,255,255,.5)">LEDI</text>
+
+      <!-- Acordo municipal — baixo -->
+      <rect x="110" y="210" width="140" height="24" rx="4" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+      <text x="180" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(255,255,255,.6)" letter-spacing=".05em">ACORDO MUNICIPAL — ENABLER CRÍTICO</text>
+      <line x1="180" y1="190" x2="180" y2="210" stroke="rgba(255,255,255,.3)" stroke-width="1" stroke-dasharray="3"/>
+    </svg>
+
+    <div class="mtags" style="margin-top:12px">
+      <span class="mtag" style="border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7)">3 sistemas integrados</span>
+      <span class="mtag" style="border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7)">Sync duplo</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 8 — PRINCIPLES (JOURNAL) + IMPACT
+══════════════════════════════════════════════════ -->
+<section class="spread" id="principles">
+
+  <div class="page bg-dark">
+    <div class="v-label dark-lt">DESIGN DECISIONS</div>
+    <div class="s-label" style="color:rgba(255,255,255,.4);border-color:rgba(255,255,255,.12);margin-bottom:16px">Processo de design — caminhos e escolhas</div>
+
+    <p style="font-size:.75rem;line-height:1.8;color:rgba(255,255,255,.65);margin-bottom:18px;text-align:justify">A proposta final emergiu de um processo deliberado de eliminação. Três caminhos foram avaliados. Dois foram descartados não por preferência, mas por inadequação estrutural ao contexto.</p>
+
+    <div class="princ-grid">
+      <div class="princ-card" style="border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)">
+        <span class="princ-icon">🎙</span>
+        <div class="princ-name">Entrada por voz</div>
+        <div class="princ-desc">Narra em vez de preencher. Elimina a dependência de teclado e digitação em contexto de campo com carga cognitiva alta.</div>
+      </div>
+      <div class="princ-card" style="border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)">
+        <span class="princ-icon">⚡</span>
+        <div class="princ-name">Captura imediata</div>
+        <div class="princ-desc">O registro acontece em 2 minutos após o atendimento — antes do gap de memória. Gollwitzer: intenção + contexto = execução.</div>
+      </div>
+      <div class="princ-card" style="border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)">
+        <span class="princ-icon">🤖</span>
+        <div class="princ-name">IA como secretária</div>
+        <div class="princ-desc">O modelo estrutura a narração em campos clínicos. O ACS valida, não cria. Inversão do ônus cognitivo.</div>
+      </div>
+      <div class="princ-card" style="border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)">
+        <span class="princ-icon">🔄</span>
+        <div class="princ-name">Queue + sync assíncrono</div>
+        <div class="princ-desc">Dados ficam localmente seguros até haver conexão. O profissional não precisa se preocupar com internet para registrar.</div>
+      </div>
+      <div class="princ-card" style="border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.04)">
+        <span class="princ-icon">🔒</span>
+        <div class="princ-name">LGPD by design</div>
+        <div class="princ-desc">Criptografia e2e no áudio. Descarte automático após transcrição. Dados de saúde tratados como categoria sensível.</div>
+      </div>
+      <div class="princ-card" style="border-color:rgba(44,125,90,.4);background:rgba(44,125,90,.15)">
+        <span class="princ-icon">🌱</span>
+        <div class="princ-name">Piloto antes de escalar</div>
+        <div class="princ-desc">5–10 ACS em contexto controlado. Iterar sobre a experiência real antes de qualquer expansão. Mudança de comportamento leva tempo.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page bg-alt">
+    <div class="v-label muted">IMPACT & METRICS</div>
+    <div class="s-label">Como mediremos o sucesso</div>
+
+    <div class="north-star">
+      <div class="ns-star">⭐</div>
+      <div>
+        <div class="ns-lbl">North Star Metric</div>
+        <div class="ns-text">% de acolhimentos registrados no PEC em até 24 horas</div>
+      </div>
+    </div>
+
+    <div class="data-row" style="grid-template-columns:repeat(2,1fr);margin-top:12px">
+      <div class="data-card" style="text-align:left;padding:14px">
+        <div style="font-family:var(--font-mono);font-size:.52rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:6px">Tempo de registro</div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--accent)">↓ &lt;3min</div>
+        <div style="font-size:.68rem;color:var(--text-md);margin-top:4px">vs. 15–20 min atuais ou abandono</div>
+      </div>
+      <div class="data-card" style="text-align:left;padding:14px">
+        <div style="font-family:var(--font-mono);font-size:.52rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:6px">Satisfação</div>
+        <div style="font-size:1.6rem;font-weight:800;color:var(--accent)">↑ NPS</div>
+        <div style="font-size:.68rem;color:var(--text-md);margin-top:4px">baseline: CSAT 38% no bot atual</div>
+      </div>
+    </div>
+
+    <div class="s-hr"></div>
+    <div class="s-label" style="margin-top:0">Limitações reais — sem ilusões</div>
+
+    <div class="risk-list">
+      <div class="risk-item">
+        <div class="risk-dot"></div>
+        <div>
+          <div class="risk-title">Dependência de acordo municipal</div>
+          <div class="risk-body">LEDI APS requer formalização com a gestão local. Sem acordo, o sync com o PEC não é possível.</div>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-dot"></div>
+        <div>
+          <div class="risk-title">Transcrição imprecisa</div>
+          <div class="risk-body">Sotaques regionais, vocabulário clínico e ruído de campo degradam a qualidade. A validação humana é essencial e não opcional.</div>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-dot"></div>
+        <div>
+          <div class="risk-title">LGPD — dados de saúde sensíveis</div>
+          <div class="risk-body">Exige criptografia e2e, descarte do áudio após transcrição e política clara de retenção de dados.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SPREAD 9 — CLOSING + CONTACT
+══════════════════════════════════════════════════ -->
+<section class="spread" id="closing">
+
+  <div class="page bg-dark" style="display:flex;flex-direction:column;justify-content:space-between">
+    <div class="v-label dark-lt">CLOSING STATEMENT</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:32px">
+      <div class="closing-quote">"Ao invés de exigir que o profissional se adapte ao sistema, redesenhamos o sistema para se adaptar à realidade do cuidado."</div>
+      <p class="closing-sub">O registro não falha por negligência. Falha porque o sistema foi desenhado para um contexto que não existe na ponta. Quando eliminamos a fricção estrutural e entregamos o gatilho certo no momento certo, o comportamento emerge naturalmente — sem disciplina adicional, sem sobrecarga.</p>
+    </div>
+    <div class="closing-author">
+      <div class="closing-name">Romenig Cintra</div>
+      <div class="closing-role">Psicólogo · Designer de Produto · Abril 2026</div>
+    </div>
+  </div>
+
+  <div class="page bg-alt" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="s-label">Sobre o autor</div>
+    <div class="c-head">Serviço que serve às pessoas, não ao sistema.</div>
+    <p class="c-sub">Psicólogo e designer de produto. Trabalho na intersecção entre psicologia comportamental, design de serviços e tecnologia — acreditando que o design mais eficaz é o que torna o comportamento certo mais fácil que o errado.</p>
+
+    <div class="c-links">
+      <a href="mailto:romenig.cintra@one7.com.vc" class="c-lnk">✉ romenig.cintra@one7.com.vc</a>
+      <a href="#intro" class="c-lnk">↑ Voltar ao início</a>
+    </div>
+
+    <div style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+      <div style="font-family:var(--font-mono);font-size:.52rem;text-transform:uppercase;letter-spacing:.14em;color:var(--text-muted);line-height:2.2">
+        Registro Assistido<br>
+        Case Study — Teste Técnico<br>
+        ImpulsoGov · Designer de Serviços Sênior<br>
+        Abril 2026
+        <div style="width:26px;height:2px;background:var(--accent);margin-top:14px"></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<script>
+  const spreads = document.querySelectorAll('.spread[id]');
+  const links   = document.querySelectorAll('.nav-link');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    });
+  }, { threshold: 0.25, rootMargin: '-5% 0px -65% 0px' });
+  spreads.forEach(s => io.observe(s));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
